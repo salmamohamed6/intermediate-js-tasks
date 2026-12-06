@@ -1,0 +1,265 @@
+/* ---------- base ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  background: #f6f6f8;
+}
+
+.hero {
+  padding: 48px 20px;
+  text-align: center;
+  background: #2b2b3a;
+  color: #fff;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+}
+
+.hero p {
+  margin: 0;
+  opacity: 0.8;
+}
+
+.section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 16px;
+}
+
+.section--tall {
+  height: 70vh;
+}
+
+.section__title {
+  font-size: 1.2rem;
+  color: #555;
+  border-bottom: 2px solid #e2e2e2;
+  padding-bottom: 8px;
+  margin-bottom: 24px;
+}
+
+/* ---------- task 1: appointment form ---------- */
+
+.appointment {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  padding: 24px;
+  max-width: 640px;
+  margin: 0 auto;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.appointment__header {
+  margin: 0 0 20px;
+  padding: 14px;
+  text-align: center;
+  font-size: 1.05rem;
+  color: #fff;
+  background: #7b1f3f;
+  border-radius: 6px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #444;
+}
+
+.field__row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.field__col {
+  flex: 1 1 200px;
+}
+
+.appointment input,
+.appointment select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  color: #333;
+  background: #fff;
+  border: 1px solid #d8d8d8;
+  border-radius: 6px;
+}
+
+.appointment input:focus,
+.appointment select:focus {
+  outline: none;
+  border-color: #7b1f3f;
+  box-shadow: 0 0 0 3px rgba(123, 31, 63, 0.12);
+}
+
+.appointment input.invalid,
+.appointment select.invalid {
+  border-color: #d93636;
+}
+
+.error {
+  display: block;
+  min-height: 16px;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #d93636;
+}
+
+.appointment__btn {
+  display: block;
+  margin-left: auto;
+  padding: 10px 28px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  background: #7b1f3f;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.appointment__btn:hover {
+  background: #5f1730;
+}
+
+.success {
+  display: none;
+  margin: 16px 0 0;
+  padding: 12px;
+  font-size: 0.9rem;
+  color: #1c6b3f;
+  background: #e7f6ed;
+  border: 1px solid #b7e2c8;
+  border-radius: 6px;
+}
+
+.success.show {
+  display: block;
+}
+
+/* ---------- task 2: back to top ---------- */
+
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: #111;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s,
+    background 0.2s;
+  z-index: 100;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: #7b1f3f;
+}
+
+.back-to-top__arrow {
+  font-size: 1.8rem;
+  line-height: 1;
+  margin-top: -4px;
+}
+
+/* ---------- bonus: counters ---------- */
+
+.counters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 130px;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.counter--blue {
+  background: linear-gradient(160deg, #6aa8ff, #2f6bd8);
+}
+
+.counter--purple {
+  background: linear-gradient(160deg, #a06bff, #6a2fd8);
+}
+
+.counter--teal {
+  background: linear-gradient(160deg, #35c6c0, #0f8a86);
+}
+
+.counter--orange {
+  background: linear-gradient(160deg, #ffb15c, #f07a1a);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 720px) {
+  .counters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media (max-width: 480px) {
+  .field__row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .counters {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .counter {
+    height: 110px;
+    font-size: 1.6rem;
+  }
+  .appointment {
+    padding: 16px;
+  }
+}

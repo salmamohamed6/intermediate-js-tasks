@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Doctor Appointment - Intermediate JS Tasks</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <header class="hero">
+            <h1>Intermediate Level Tasks (JS)</h1>
+            <p>An appointment form with validation, a back-to-top button and an
+                animated counter.</p>
+        </header>
+
+        <main>
+
+            <!-- ===================== TASK 1 ===================== -->
+            <section class="section">
+                <h2 class="section__title">Task 1: Appointment Request Form</h2>
+
+                <form class="appointment" id="appointmentForm" novalidate>
+                    <h3 class="appointment__header">Doctor Appointment Request
+                        Form</h3>
+
+                    <div class="field">
+                        <label for="firstName">Full name</label>
+                        <div class="field__row">
+                            <div class="field__col">
+                                <input type="text" id="firstName"
+                                    name="firstName" placeholder="First name">
+                                <span class="error" id="firstNameError"></span>
+                            </div>
+                            <div class="field__col">
+                                <input type="text" id="lastName" name="lastName"
+                                    placeholder="Last name"
+                                    aria-label="Last name">
+                                <span class="error" id="lastNameError"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field__row">
+                        <div class="field__col">
+                            <label for="phone">Contact number</label>
+                            <input type="tel" id="phone" name="phone"
+                                placeholder="Enter a valid phone number">
+                            <span class="error" id="phoneError"></span>
+                        </div>
+                        <div class="field__col">
+                            <label for="email">Email address</label>
+                            <input type="email" id="email" name="email"
+                                placeholder="Enter a valid email address">
+                            <span class="error" id="emailError"></span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" name="address"
+                            placeholder="Enter your street address">
+                        <span class="error" id="addressError"></span>
+                    </div>
+                    <div class="field">
+                        <label for="date">What date and time works best for
+                            you</label>
+                        <div class="field__row">
+                            <div class="field__col">
+                                <input type="date" id="date" name="date">
+                                <span class="error" id="dateError"></span>
+                            </div>
+                            <div class="field__col">
+                                <input type="time" id="time" name="time"
+                                    aria-label="Time">
+                                <span class="error" id="timeError"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="procedure">What procedure and doctor type do
+                            you need an appointment for?</label>
+                        <div class="field__row">
+                            <div class="field__col">
+                                <select id="procedure" name="procedure">
+                                    <option value>Select Procedure</option>
+                                    <option value="checkup">General
+                                        Checkup</option>
+                                    <option value="dental">Dental
+                                        Cleaning</option>
+                                    <option value="xray">X-Ray</option>
+                                    <option value="blood">Blood Test</option>
+                                    <option
+                                        value="consultation">Consultation</option>
+                                </select>
+                                <span class="error" id="procedureError"></span>
+                            </div>
+                            <div class="field__col">
+                                <select id="doctorType" name="doctorType"
+                                    aria-label="Doctor type">
+                                    <option value>Select Doctor Type</option>
+                                    <option value="general">General
+                                        Practitioner</option>
+                                    <option value="dentist">Dentist</option>
+                                    <option
+                                        value="radiologist">Radiologist</option>
+                                    <option
+                                        value="pediatrician">Pediatrician</option>
+                                    <option value="surgeon">Surgeon</option>
+                                </select>
+                                <span class="error" id="doctorTypeError"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="appointment__btn">Submit</button>
+
+                    <p class="success" id="successMessage"></p>
+                </form>
+            </section>
+            <!-- ===================== TASK 2 ===================== -->
+            <section class="section">
+                <h2 class="section__title">Task 2: Back to Top Button</h2>
+                <p>The round button at the bottom-right corner of the page
+                    appears once you scroll down. Click it and the page scrolls
+                    back up smoothly.</p>
+                <p>Scroll down to see it appear, then click it to come back
+                    here.</p>
+            </section>
+
+            <!-- ===================== BONUS ===================== -->
+            <section class="section">
+                <h2 class="section__title">Bonus: Animated Counter</h2>
+                <p>Each box counts up from 0 when it enters the screen.</p>
+
+                <div class="counters" id="counters">
+                    <div class="counter counter--blue">
+                        <span class="counter__number" data-target="4">0</span>
+                    </div>
+                    <div class="counter counter--purple">
+                        <span class="counter__number" data-target="22">0</span>
+                    </div>
+                    <div class="counter counter--teal">
+                        <span class="counter__number" data-target="44">0</span>
+                    </div>
+                    <div class="counter counter--orange">
+                        <span class="counter__number" data-target="45">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section section--tall">
+                <h2 class="section__title">Scroll space</h2>
+                <p>This empty space exists only so the page is long enough to
+                    scroll.</p>
+            </section>
+
+        </main>
+
+        <button type="button" id="backToTop" class="back-to-top"
+            aria-label="Back to top">
+            <span class="back-to-top__arrow">&#8963;</span>
+        </button>
+
+        <script src="script.js"></script>
+    </body>
+
+</html>
